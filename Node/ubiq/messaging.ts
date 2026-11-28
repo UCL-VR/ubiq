@@ -55,8 +55,10 @@ export class NetworkId {
         throw new Error(`Cannot construct NetworkId from ${data}`)
     }
 
+    // Zero-padded like Unity's NetworkId.ToString() ("x8" per half), so the
+    // string form round-trips through both the Node and the Unity parsers.
     toString (): string {
-        return `${this.a.toString(16)}-${this.b.toString(16)}`
+        return `${(this.a >>> 0).toString(16).padStart(8, '0')}-${(this.b >>> 0).toString(16).padStart(8, '0')}`
     }
 
     static Schema = z.object({
