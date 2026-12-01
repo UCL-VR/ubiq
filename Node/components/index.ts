@@ -9,4 +9,4 @@
 export { LogCollector } from './logcollector.js'
 export { RoomClient, Room, RoomPeer } from './roomclient.js'
 export { PeerConnectionManager } from './peerconnectionmanager.js'
-export { AvatarManager, ThreePointTrackedAvatar } from './avatarmanager.js'
+export { AvatarManager, HeadAndHandsAvatar, ThreePointTrackedAvatar } from './avatarmanager.js'
