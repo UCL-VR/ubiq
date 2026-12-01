@@ -281,6 +281,33 @@ describe('Room Server', () => {
         })
     })
 
+    test('Peer Properties Set Before Connecting Are Sent With Join', done => {
+        // Unity's RoomClient keeps local peer properties and sends them with the
+        // join. A Node peer that sets a property before its connection exists
+        // should behave the same way.
+        const key = 'ubiq.unittests.early'
+        const value = 'set-before-connecting'
+        const scene = new NetworkScene()
+        const early = new RoomClient(scene)
+        early.peer.setProperty(key, value)
+        scene.addConnection(UbiqTcpConnection(config.uri, config.port))
+        const other = createNewRoomClient()
+        const uuid = Uuid.generate()
+
+        void joinAllRoomClients([early], uuid).then(async () => {
+            await joinAllRoomClients([other], uuid)
+        })
+        waitForSpecificPeer(other, early.peer.uuid).then(() => {
+            expect(other.getPeer(early.peer.uuid)?.getProperty(key)).toBe(value)
+            expect(early.peer.getProperty(key)).toBe(value)
+            done()
+        }).catch((error) => {
+            done(error)
+        }).finally(() => {
+            cleanupRoomClients([early, other])
+        })
+    })
+
     test('Exchange Peer Properties', done => {
         const roomclients: RoomClient[] = []
         roomclients.push(createNewRoomClient())

@@ -138,7 +138,7 @@ export class RoomClient extends EventEmitter implements INetworkComponent {
     }
 
     #sendAppendPeerProperties (modified: AppendPeerPropertiesArgs): void {
-        this.#sendServerMessage('AppendPeerProperties', modified) // The updated peer properties will be reflected back to update the local copy
+        this.#sendServerMessage('AppendPeerProperties', modified) // The local copy is updated in #setPeerProperty; this notifies the server
     }
 
     #sendAppendRoomProperties (modified: AppendRoomPropertiesArgs): void {
@@ -199,6 +199,9 @@ export class RoomClient extends EventEmitter implements INetworkComponent {
     }
 
     #setPeerProperty (key: string, value: string): void {
+        // Keep a local copy, as Unity's RoomClient does: it is sent with the
+        // next Join, so properties set before a connection exists are not lost.
+        this.peer.properties.set(key, value)
         this.#sendAppendPeerProperties({ keys: [key], values: [value] })
     }
 
