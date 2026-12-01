@@ -138,7 +138,7 @@ export class RoomClient extends EventEmitter implements INetworkComponent {
     }
 
     #sendAppendPeerProperties (modified: AppendPeerPropertiesArgs): void {
-        this.#sendServerMessage('AppendPeerProperties', modified) // The updated peer properties will be reflected back to update the local copy
+        this.#sendServerMessage('AppendPeerProperties', modified) // The local copy is updated in #setPeerProperty; this notifies the server
     }
 
     #sendAppendRoomProperties (modified: AppendRoomPropertiesArgs): void {
