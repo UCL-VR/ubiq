@@ -297,11 +297,14 @@ describe('Room Server', () => {
         void joinAllRoomClients([early], uuid).then(async () => {
             await joinAllRoomClients([other], uuid)
         })
-        void waitForSpecificPeer(other, early.peer.uuid).then(() => {
+        waitForSpecificPeer(other, early.peer.uuid).then(() => {
             expect(other.getPeer(early.peer.uuid)?.getProperty(key)).toBe(value)
             expect(early.peer.getProperty(key)).toBe(value)
-            cleanupRoomClients([early, other])
             done()
+        }).catch((error) => {
+            done(error)
+        }).finally(() => {
+            cleanupRoomClients([early, other])
         })
     })
 
