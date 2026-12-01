@@ -43,6 +43,16 @@ describe('HeadAndHandsAvatar', () => {
         expect(avatar.hasInput).toBe(false)
     })
 
+    test('reports no input before the first state update', () => {
+        const avatar = new HeadAndHandsAvatar(new NetworkScene(), new NetworkId(3))
+        expect(avatar.hasInput).toBe(false)
+        expect(Number.isNaN(avatar.head.position.x)).toBe(true)
+        expect(Number.isNaN(avatar.left.position.x)).toBe(true)
+        expect(Number.isNaN(avatar.right.position.x)).toBe(true)
+        expect(Number.isNaN(avatar.left.grip)).toBe(true)
+        expect(Number.isNaN(avatar.right.grip)).toBe(true)
+    })
+
     test('keeps the earlier export name', () => {
         expect(ThreePointTrackedAvatar).toBe(HeadAndHandsAvatar)
     })

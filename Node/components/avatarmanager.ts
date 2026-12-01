@@ -15,9 +15,9 @@ class Vector3 {
     z: number
 
     constructor () {
-        this.x = 0
-        this.y = 0
-        this.z = 0
+        this.x = NaN
+        this.y = NaN
+        this.z = NaN
     }
 }
 
@@ -48,7 +48,7 @@ class HandPose extends Pose {
     grip: number
     constructor () {
         super()
-        this.grip = 0
+        this.grip = NaN
     }
 }
 
@@ -81,6 +81,9 @@ export class HeadAndHandsAvatar {
         this.right = new HandPose()
     }
 
+    // Reflects head tracking after the first state update (false before
+    // readState() receives a packet). Unity marks head, hand poses, and grips
+    // invalid independently with NaN.
     get hasInput (): boolean {
         return !Number.isNaN(this.head.position.x)
     }
