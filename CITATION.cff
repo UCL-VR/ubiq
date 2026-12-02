@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use Ubiq in research, please cite the paper under preferred-citation."
+title: Ubiq
+type: software
+authors:
+  - name: "UCL Virtual Environments and Computer Graphics Group"
+repository-code: "https://github.com/UCL-VR/ubiq"
+url: "https://ubiq.online"
+license: Apache-2.0
+keywords:
+  - social virtual reality
+  - networking
+  - Unity
+preferred-citation:
+  type: conference-paper
+  title: "Ubiq: A System to Build Flexible Social Virtual Reality Experiences"
+  authors:
+    - family-names: Friston
+      given-names: Sebastian J.
+    - family-names: Congdon
+      given-names: Ben J.
+    - family-names: Swapp
+      given-names: David
+    - family-names: Izzouzi
+      given-names: Lisa
+    - family-names: Brandstätter
+      given-names: Klara
+    - family-names: Archer
+      given-names: Daniel
+    - family-names: Olkkonen
+      given-names: Otto
+    - family-names: Thiel
+      given-names: Felix Johannes
+    - family-names: Steed
+      given-names: Anthony
+  collection-title: "Proceedings of the 27th ACM Symposium on Virtual Reality Software and Technology"
+  collection-type: proceedings
+  conference:
+    name: "VRST '21"
+  publisher:
+    name: "Association for Computing Machinery"
+  year: 2021
+  start: 1
+  end: 11
+  doi: 10.1145/3489849.3489871
