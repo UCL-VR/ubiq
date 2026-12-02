@@ -40,7 +40,7 @@
     "nconf": "^0.11.3",
     "ts-node": "^10.9.1",
     "tslib": "^2.6.2",
-    "zod": "^3.22.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^15.0.1",
