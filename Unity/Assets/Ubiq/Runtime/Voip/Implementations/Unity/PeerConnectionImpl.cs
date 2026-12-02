@@ -1,4 +1,4 @@
-#if UNITY_WEBRTC || UNITY_WEBRTC_UBIQ_FORK
+#if (UNITY_WEBRTC || UNITY_WEBRTC_UBIQ_FORK) && !UBIQ_DISABLE_WEBRTC
 using System;
 using System.Collections;
 using System.Collections.Generic;
