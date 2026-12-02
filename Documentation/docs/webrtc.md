@@ -12,6 +12,10 @@ It is recommended to use Ubiq's Audio API, rather than work with WebRTC directly
 
 Ubiq currently uses SIPSorcery's .NET WebRTC [library](https://github.com/sipsorcery-org/sipsorcery). Unlike typical WebRTC implementations, this library does not include a full media stack.  Ubiq provides a simple audio endpoint which integrates with the Unity audio system, allowing for microphone input and spatialised audio output.
 
+## Disabling WebRTC
+
+To build without WebRTC, add `UBIQ_DISABLE_WEBRTC` to the Scripting Define Symbols in the Player Settings of each target platform. Ubiq then neither adds `com.unity.webrtc-ubiq-fork` nor removes `com.unity.webrtc`, and every platform uses `NullPeerConnectionImpl`. Voice chat is off, and the rest of Ubiq works as before. A WebRTC package that is already installed stays in the project until you remove it in the Package Manager.
+
 ## Operation
 
 WebRTC operates using PeerConnection objects. These objects manage the connectivity with one or more other peers. RTC occurs in a P2P fashion, but PeerConnection objects require an out-of-band signalling system to establish their own RTP connections.
