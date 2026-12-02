@@ -35,6 +35,22 @@ https://github.com/UCL-VR/ubiq.git#upm
 
 You're connected! For next steps see the Getting Started guide in our docs at https://ucl-vr.github.io/ubiq/.
 
+## Getting Help
+
+Ask questions on the Ubiq [Discord](https://discord.gg/cZYzdcxAAB). Report bugs and request features in the [issue tracker](https://github.com/UCL-VR/ubiq/issues).
+
+## Contributing
+
+To contribute, open a pull request against `master`. [CONTRIBUTING.md](CONTRIBUTING.md) describes how to build and test each part of the repository.
+
+## Citing Ubiq
+
+If you use Ubiq in research, please cite:
+
+Sebastian J. Friston, Ben J. Congdon, David Swapp, Lisa Izzouzi, Klara Brandstätter, Daniel Archer, Otto Olkkonen, Felix Johannes Thiel and Anthony Steed. 2021. Ubiq: A System to Build Flexible Social Virtual Reality Experiences. In *Proceedings of the 27th ACM Symposium on Virtual Reality Software and Technology* (VRST '21), pages 1-11. ACM. https://doi.org/10.1145/3489849.3489871
+
+[CITATION.cff](CITATION.cff) holds the same reference, and the "Cite this repository" button on GitHub exports it as BibTeX or APA.
+
 ## Awards
 
 <img src="Documentation/docs/images/8e9dfe00-e9d5-4980-8373-e264c7f4c1e1.png" width=20%/>
